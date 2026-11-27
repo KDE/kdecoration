@@ -51,6 +51,7 @@ public:
     QList<DecorationButton *> buttons;
     Style style = Style::Titled;
     std::shared_ptr<DecorationShadow> shadow;
+    qreal shadowOpacity = 1.0;
     std::shared_ptr<DecorationState> next;
     std::shared_ptr<DecorationState> current;
 

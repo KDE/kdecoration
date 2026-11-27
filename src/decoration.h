@@ -280,6 +280,11 @@ public:
     std::shared_ptr<DecorationShadow> shadow() const;
 
     /**
+     * The opacity of the drop shadow. Must be in the range 0.0 (transparent) to 1.0 (opaque).
+     */
+    qreal shadowOpacity() const;
+
+    /**
      * The decoration's geometry in local coordinates.
      *
      * Basically the size of the DecoratedWindow combined with the borders.
@@ -424,6 +429,7 @@ Q_SIGNALS:
     void titleBarChanged();
     void opaqueChanged(bool);
     void shadowChanged(const std::shared_ptr<DecorationShadow> &shadow);
+    void shadowOpacityChanged();
     void damaged(const QRegion &region);
     void currentStateChanged(std::shared_ptr<DecorationState> state);
     void nextStateChanged(std::shared_ptr<DecorationState> state);
@@ -453,6 +459,7 @@ protected:
     void setTitleBar(const QRectF &rect);
     void setOpaque(bool opaque);
     void setShadow(const std::shared_ptr<DecorationShadow> &shadow);
+    void setShadowOpacity(qreal opacity);
     void setBorderRadius(const BorderRadius &radius);
     void setBorderOutline(const BorderOutline &outline);
 

@@ -441,6 +441,14 @@ void Decoration::setShadow(const std::shared_ptr<DecorationShadow> &shadow)
     }
 }
 
+void Decoration::setShadowOpacity(qreal opacity)
+{
+    if (d->shadowOpacity != opacity) {
+        d->shadowOpacity = opacity;
+        Q_EMIT shadowOpacityChanged();
+    }
+}
+
 QRegion Decoration::blurRegion() const
 {
     return d->blurRegion;
@@ -469,6 +477,11 @@ Qt::WindowFrameSection Decoration::sectionUnderMouse() const
 std::shared_ptr<DecorationShadow> Decoration::shadow() const
 {
     return d->shadow;
+}
+
+qreal Decoration::shadowOpacity() const
+{
+    return d->shadowOpacity;
 }
 
 bool Decoration::isOpaque() const
