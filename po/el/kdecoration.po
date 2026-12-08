@@ -18,12 +18,12 @@ msgstr ""
 "X-Generator: Lokalize 20.04.2\n"
 
 #: decorationbutton.cpp:325
-#, kde-format
+#, fuzzy, kde-format
 msgctxt ""
 "@info:tooltip The Name of the menu that appears when you click a window's "
 "app icon"
 msgid "Window menu"
-msgstr ""
+msgstr "Μενού παραθύρου"
 
 #: decorationbutton.cpp:327
 #, kde-format
@@ -96,14 +96,15 @@ msgid "Keep above other windows"
 msgstr "Να μείνει πάνω από άλλα παράθυρα"
 
 #: decorationbutton.cpp:361
-#, kde-format
+#, fuzzy, kde-format
 msgid "The window is hidden from Screencast. Press to make it visible"
 msgstr ""
+"Το παράθυρο δεν εμφανίζεται στην καταγραφή οθόνης. Πατήστε για να εμφανιστεί"
 
 #: decorationbutton.cpp:363
-#, kde-format
+#, fuzzy, kde-format
 msgid "Hide from Screencast"
-msgstr ""
+msgstr "Απόκρυψη από την καταγραφή οθόνης"
 
 #~ msgid "More actions for this window"
 #~ msgstr "Περισσότερες ενέργειες για αυτό το παράθυρο"
