@@ -51,6 +51,12 @@ class KDECORATIONS3_EXPORT DecoratedWindow : public QObject
      **/
     Q_PROPERTY(QString caption READ caption NOTIFY captionChanged)
     /**
+     * The tag of the DecoratedWindow, as set by the client using the xdg-toplevel-tag protocol.
+     * Unlike the caption, the tag is not translated and can be used to identify specific windows.
+     * @since 6.9
+     **/
+    Q_PROPERTY(QString tag READ tag NOTIFY tagChanged)
+    /**
      * Whether the DecoratedWindow is on all desktops or on just one.
      **/
     Q_PROPERTY(bool onAllDesktops READ isOnAllDesktops NOTIFY onAllDesktopsChanged)
@@ -219,6 +225,11 @@ public:
     Qt::Edges adjacentScreenEdges() const;
 
     QString windowClass() const;
+    /**
+     * Returns the tag of the window, or an empty string if the window has no tag.
+     * @since 6.9
+     **/
+    QString tag() const;
 
     qreal width() const;
     qreal height() const;
@@ -317,6 +328,10 @@ Q_SIGNALS:
     void scaleChanged();
     void nextScaleChanged();
     void applicationMenuChanged();
+    /**
+     * @since 6.9
+     **/
+    void tagChanged();
 
 private:
     friend class Decoration;

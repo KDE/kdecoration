@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
  */
+#include "../src/decoratedwindow.h"
 #include "../src/decorationsettings.h"
 #include "mockbridge.h"
 #include "mockdecoration.h"
@@ -20,6 +21,7 @@ private Q_SLOTS:
     void testOpaque();
     void testSection_data();
     void testSection();
+    void testTag();
 };
 
 #ifdef _MSC_VER
@@ -145,6 +147,23 @@ void DecorationTest::testSection()
     QCOMPARE(spy.count(), 2);
     QCOMPARE(spy.first().first().value<Qt::WindowFrameSection>(), expected);
     QCOMPARE(spy.last().first().value<Qt::WindowFrameSection>(), Qt::NoSection);
+}
+
+void DecorationTest::testTag()
+{
+    MockBridge bridge;
+    auto decoSettings = std::make_shared<KDecoration3::DecorationSettings>(&bridge);
+    MockDecoration deco(&bridge);
+    deco.setSettings(decoSettings);
+
+    MockWindow *client = bridge.lastCreatedWindow();
+    QVERIFY(deco.window()->tag().isEmpty());
+
+    QSignalSpy tagChangedSpy(deco.window(), &KDecoration3::DecoratedWindow::tagChanged);
+    client->setTag(QStringLiteral("settings-dialog"));
+    QCOMPARE(tagChangedSpy.count(), 1);
+    QCOMPARE(deco.window()->tag(), QStringLiteral("settings-dialog"));
+    QCOMPARE(deco.window()->property("tag").toString(), QStringLiteral("settings-dialog"));
 }
 
 QTEST_MAIN(DecorationTest)

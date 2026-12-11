@@ -10,7 +10,7 @@
 
 MockWindow::MockWindow(KDecoration3::DecoratedWindow *client, KDecoration3::Decoration *decoration)
     : QObject()
-    , DecoratedWindowPrivateV4(client, decoration)
+    , DecoratedWindowPrivateV5(client, decoration)
 {
 }
 
@@ -242,6 +242,20 @@ qreal MockWindow::width() const
 QString MockWindow::windowClass() const
 {
     return QString();
+}
+
+QString MockWindow::tag() const
+{
+    return m_tag;
+}
+
+void MockWindow::setTag(const QString &tag)
+{
+    if (m_tag == tag) {
+        return;
+    }
+    m_tag = tag;
+    Q_EMIT window()->tagChanged();
 }
 
 void MockWindow::setCloseable(bool set)

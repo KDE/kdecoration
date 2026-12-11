@@ -9,7 +9,7 @@
 
 #include <QObject>
 
-class MockWindow : public QObject, public KDecoration3::DecoratedWindowPrivateV4
+class MockWindow : public QObject, public KDecoration3::DecoratedWindowPrivateV5
 {
     Q_OBJECT
 public:
@@ -55,6 +55,7 @@ public:
     QSizeF size() const override;
     qreal width() const override;
     QString windowClass() const override;
+    QString tag() const override;
     qreal scale() const override;
     qreal nextScale() const override;
     QString applicationMenuServiceName() const override;
@@ -70,6 +71,7 @@ public:
 
     void setWidth(int w);
     void setHeight(int h);
+    void setTag(const QString &tag);
 
 Q_SIGNALS:
     void closeRequested();
@@ -93,4 +95,5 @@ private:
     bool m_onAllDesktops = false;
     qreal m_width = 0;
     qreal m_height = 0;
+    QString m_tag;
 };

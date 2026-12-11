@@ -148,6 +148,14 @@ QString DecoratedWindow::windowClass() const
     return d->windowClass();
 }
 
+QString DecoratedWindow::tag() const
+{
+    if (auto impl = dynamic_cast<DecoratedWindowPrivateV5 *>(d.get())) {
+        return impl->tag();
+    }
+    return QString();
+}
+
 bool DecoratedWindow::hasApplicationMenu() const
 {
     return d->hasApplicationMenu();
