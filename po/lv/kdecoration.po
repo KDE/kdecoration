@@ -99,12 +99,13 @@ msgstr "Turēt virs citiem logiem"
 #: decorationbutton.cpp:361
 #, kde-format
 msgid "The window is hidden from Screencast. Press to make it visible"
-msgstr "Logs ir paslēpts no loga uzņemšanas. Spiediet, lai padarītu to redzamu"
+msgstr ""
+"Logs ir paslēpts ekrāna ierakstīšanā. Spiediet, lai to padarītu redzamu"
 
 #: decorationbutton.cpp:363
 #, kde-format
 msgid "Hide from Screencast"
-msgstr "Paslēpt no uzņemšanas"
+msgstr "Paslēpt no ekrāna ierakstīšanas"
 
 #~ msgid "More actions for this window"
 #~ msgstr "Vairāk darbību šim logam"
