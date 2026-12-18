@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the kdecoration package.
 #
 # SPDX-FileCopyrightText: 2024, 2025, 2026 Toms Trasūns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kdecoration\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-01-13 08:42+0000\n"
-"PO-Revision-Date: 2026-03-09 18:47+0200\n"
-"Last-Translator: Toms Trasūns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:15+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -69,12 +70,12 @@ msgstr "Konteksta palīdzība"
 #: decorationbutton.cpp:346
 #, kde-format
 msgid "Unshade"
-msgstr "Atritināt"
+msgstr "Atrullēt"
 
 #: decorationbutton.cpp:348
 #, kde-format
 msgid "Shade"
-msgstr "Saritināt"
+msgstr "Uzrullēt"
 
 #: decorationbutton.cpp:351
 #, kde-format
