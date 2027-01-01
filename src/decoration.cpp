@@ -273,14 +273,7 @@ void Decoration::Private::addButton(DecorationButton *button)
     Q_ASSERT(!buttons.contains(button));
     buttons << button;
     QObject::connect(button, &QObject::destroyed, q, [this](QObject *o) {
-        auto it = buttons.begin();
-        while (it != buttons.end()) {
-            if (*it == static_cast<DecorationButton *>(o)) {
-                it = buttons.erase(it);
-            } else {
-                it++;
-            }
-        }
+        buttons.removeAll(o);
     });
 }
 
